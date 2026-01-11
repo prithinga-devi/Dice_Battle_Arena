@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dice_Battle_Arena</title>
+  <title>🎲 DICE BATTLE ARENA - Ultimate Showdown</title>
   <link rel="stylesheet" href="styles.css" />
   <link
     href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;500;700&display=swap"
@@ -15,13 +15,22 @@
   <!-- Animated Background Particles -->
   <div class="particles" id="particles"></div>
 
+  <!-- Confetti Container -->
+  <div class="confetti-container" id="confetti"></div>
+
   <!-- Theme Toggle -->
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
     <span class="icon sun">☀️</span>
     <span class="icon moon">🌙</span>
   </button>
 
-  <div class="game-container">
+  <!-- Sound Toggle -->
+  <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">
+    <span class="icon sound-on">🔊</span>
+    <span class="icon sound-off">🔇</span>
+  </button>
+
+  <div class="game-container" id="gameContainer">
     <!-- Header -->
     <header class="header">
       <h1 class="title">
@@ -32,53 +41,73 @@
       <p class="subtitle">Roll the dice to claim victory!</p>
     </header>
 
+    <!-- Streak Banner -->
+    <div class="streak-banner" id="streakBanner">
+      <span class="streak-text" id="streakText">🔥 Start your streak!</span>
+    </div>
+
     <!-- Scoreboard -->
     <div class="scoreboard">
       <div class="score-card player1-score">
+        <div class="player-status" id="player1Status"></div>
         <span class="score-label">Player 1</span>
         <span class="score-value" id="score1">0</span>
+        <span class="streak-badge" id="streak1">🔥 0</span>
       </div>
       <div class="vs-badge">VS</div>
       <div class="score-card player2-score">
+        <div class="player-status" id="player2Status"></div>
         <span class="score-label">Player 2</span>
         <span class="score-value" id="score2">0</span>
+        <span class="streak-badge" id="streak2">🔥 0</span>
       </div>
     </div>
 
     <!-- Winner Announcement -->
     <div class="winner-banner" id="winnerBanner">
-      <span id="winnerText">Roll to start!</span>
+      <span id="winnerText">🎮 Ready to Battle!</span>
     </div>
 
     <!-- Dice Arena -->
     <div class="dice-arena">
-      <div class="player-zone player1-zone">
+      <div class="player-zone player1-zone" id="player1Zone">
         <div class="player-label">
           <span class="player-icon">👤</span>
           Player 1
+          <span class="hot-indicator" id="hot1">🔥</span>
         </div>
         <div class="dice-wrapper">
+          <div class="dice-glow" id="diceGlow1"></div>
           <div class="dice" id="dice1">
             <img class="dice-img" id="diceImg1" src="images/dice1.png" alt="Dice 1" />
           </div>
           <div class="roll-number" id="rollNum1">?</div>
         </div>
+        <div class="power-bar">
+          <div class="power-fill" id="power1"></div>
+        </div>
       </div>
 
       <div class="battle-divider">
-        <div class="lightning">⚡</div>
+        <div class="lightning" id="lightning">⚡</div>
+        <div class="battle-effects" id="battleEffects"></div>
       </div>
 
-      <div class="player-zone player2-zone">
+      <div class="player-zone player2-zone" id="player2Zone">
         <div class="player-label">
           <span class="player-icon">👤</span>
           Player 2
+          <span class="hot-indicator" id="hot2">🔥</span>
         </div>
         <div class="dice-wrapper">
+          <div class="dice-glow" id="diceGlow2"></div>
           <div class="dice" id="dice2">
             <img class="dice-img" id="diceImg2" src="images/dice1.png" alt="Dice 2" />
           </div>
           <div class="roll-number" id="rollNum2">?</div>
+        </div>
+        <div class="power-bar">
+          <div class="power-fill" id="power2"></div>
         </div>
       </div>
     </div>
@@ -88,13 +117,21 @@
       <button class="roll-btn" id="rollBtn">
         <span class="btn-text">🎲 ROLL DICE</span>
         <span class="btn-shine"></span>
+        <span class="btn-pulse"></span>
       </button>
+
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="normalMode" data-mode="normal">⚔️ Normal</button>
+        <button class="mode-btn" id="turboMode" data-mode="turbo">⚡ Turbo</button>
+        <button class="mode-btn" id="epicMode" data-mode="epic">💥 Epic</button>
+      </div>
+
       <button class="reset-btn" id="resetBtn">
-        Reset Scores
+        🔄 Reset Battle
       </button>
     </div>
 
-    <!-- Stats -->
+    <!-- Enhanced Stats -->
     <div class="stats">
       <div class="stat-item">
         <span class="stat-label">Total Rolls</span>
@@ -104,11 +141,28 @@
         <span class="stat-label">Draws</span>
         <span class="stat-value" id="totalDraws">0</span>
       </div>
+      <div class="stat-item highlight">
+        <span class="stat-label">Best Streak</span>
+        <span class="stat-value" id="bestStreak">0</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">P1 Win Rate</span>
+        <span class="stat-value" id="winRate1">0%</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">P2 Win Rate</span>
+        <span class="stat-value" id="winRate2">0%</span>
+      </div>
+    </div>
+
+    <!-- Combo Counter -->
+    <div class="combo-display" id="comboDisplay">
+      <span class="combo-text">COMBO x<span id="comboCount">0</span></span>
     </div>
   </div>
 
   <footer class="footer">
-    <p>� Created by <span class="author">prithinga_devi</span> �</p>
+    <p>🎮 Created by <span class="author">prithinga_devi</span> 🎮</p>
   </footer>
 
   <script src="index.js"></script>
